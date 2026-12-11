@@ -20,7 +20,7 @@ func NewTaskHandler(svc port.TaskService) *TaskHandler {
 }
 
 type CreateTaskReq struct {
-	Name string `json:"name" binding:"required"`
+	Name        string `json:"name" binding:"required"`
 	Description string `json:"description" binding:"required"`
 }
 
@@ -32,7 +32,7 @@ func (h *TaskHandler) CreateTask(c *gin.Context) {
 	}
 
 	task, err := h.svc.CreateTask(c.Request.Context(), &domain.Task{
-		Name: req.Name,
+		Name:        req.Name,
 		Description: req.Description,
 	})
 	if err != nil {
@@ -77,9 +77,9 @@ func (h *TaskHandler) GetTasks(c *gin.Context) {
 }
 
 type UpdateTaskReq struct {
-	Name string `json:"name"`
+	Name        string `json:"name"`
 	Description string `json:"description"`
-	Status string `json:"status"`
+	Status      string `json:"status"`
 }
 
 func (h *TaskHandler) UpdateTask(c *gin.Context) {
@@ -101,9 +101,9 @@ func (h *TaskHandler) UpdateTask(c *gin.Context) {
 	}
 
 	if _, err := h.svc.UpdateTask(c.Request.Context(), uint(id), &domain.Task{
-		Name: req.Name,
+		Name:        req.Name,
 		Description: req.Description,
-		Status: req.Status,
+		Status:      req.Status,
 	}); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{
 			"error": err.Error(),

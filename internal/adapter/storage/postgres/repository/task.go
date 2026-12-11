@@ -11,7 +11,7 @@ type TaskRepository struct {
 	db *postgres.DB
 }
 
-func NewTaskRepository(db *postgres.DB) (*TaskRepository) {
+func NewTaskRepository(db *postgres.DB) *TaskRepository {
 	return &TaskRepository{
 		db,
 	}

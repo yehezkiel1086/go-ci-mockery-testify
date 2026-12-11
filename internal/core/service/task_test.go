@@ -17,7 +17,7 @@ type createTaskTestedInput struct {
 
 type createTaskExpectedOutput struct {
 	task *domain.Task
-	err error
+	err  error
 }
 
 func TestTaskService_CreateTask(t *testing.T) {
@@ -26,22 +26,22 @@ func TestTaskService_CreateTask(t *testing.T) {
 	taskDescription := gofakeit.Sentence(10)
 
 	taskInput := &domain.Task{
-		Name: taskName,
+		Name:        taskName,
 		Description: taskDescription,
 	}
 
 	taskOutput := &domain.Task{
-		Name: taskName,
+		Name:        taskName,
 		Description: taskDescription,
-		Status: domain.StatusNotCompleted,
+		Status:      domain.StatusNotCompleted,
 	}
 
 	testCases := []struct {
-		desc string
+		desc  string
 		mocks func(
 			taskRepo *mocks.TaskRepository,
 		)
-		input createTaskTestedInput
+		input  createTaskTestedInput
 		output createTaskExpectedOutput
 	}{
 		{
@@ -56,7 +56,7 @@ func TestTaskService_CreateTask(t *testing.T) {
 			},
 			output: createTaskExpectedOutput{
 				task: taskOutput,
-				err: nil,
+				err:  nil,
 			},
 		},
 		{
@@ -71,7 +71,7 @@ func TestTaskService_CreateTask(t *testing.T) {
 			},
 			output: createTaskExpectedOutput{
 				task: nil,
-				err: domain.ErrInternal,
+				err:  domain.ErrInternal,
 			},
 		},
 	}
@@ -93,7 +93,7 @@ func TestTaskService_CreateTask(t *testing.T) {
 
 type getTaskByIDExpectedOutput struct {
 	task *domain.Task
-	err error
+	err  error
 }
 
 func TestTaskService_GetTaskByID(t *testing.T) {
@@ -103,13 +103,13 @@ func TestTaskService_GetTaskByID(t *testing.T) {
 	taskStatus := domain.StatusNotCompleted
 
 	taskOutput := &domain.Task{
-		Name: taskName,
+		Name:        taskName,
 		Description: taskDescription,
-		Status: taskStatus,
+		Status:      taskStatus,
 	}
 
-	testCases := []struct{
-		desc string
+	testCases := []struct {
+		desc  string
 		mocks func(
 			taskRepo *mocks.TaskRepository,
 		)
@@ -124,7 +124,7 @@ func TestTaskService_GetTaskByID(t *testing.T) {
 			},
 			output: getTaskByIDExpectedOutput{
 				task: taskOutput,
-				err: nil,
+				err:  nil,
 			},
 		},
 		{
@@ -136,7 +136,7 @@ func TestTaskService_GetTaskByID(t *testing.T) {
 			},
 			output: getTaskByIDExpectedOutput{
 				task: nil,
-				err: domain.ErrInternal,
+				err:  domain.ErrInternal,
 			},
 		},
 	}
@@ -158,7 +158,7 @@ func TestTaskService_GetTaskByID(t *testing.T) {
 
 type getTasksExpectedOutput struct {
 	tasks []domain.Task
-	err error
+	err   error
 }
 
 func TestTaskService_GetTasks(t *testing.T) {
@@ -167,14 +167,14 @@ func TestTaskService_GetTasks(t *testing.T) {
 
 	for i := 0; i < 10; i++ {
 		task := domain.Task{
-			Name: gofakeit.Adjective(),
+			Name:        gofakeit.Adjective(),
 			Description: gofakeit.Sentence(10),
 		}
 		tasks = append(tasks, task)
 	}
 
-	testCases := []struct{
-		desc string
+	testCases := []struct {
+		desc  string
 		mocks func(
 			taskRepo *mocks.TaskRepository,
 		)
@@ -189,7 +189,7 @@ func TestTaskService_GetTasks(t *testing.T) {
 			},
 			output: getTasksExpectedOutput{
 				tasks: tasks,
-				err: nil,
+				err:   nil,
 			},
 		},
 		{
@@ -201,7 +201,7 @@ func TestTaskService_GetTasks(t *testing.T) {
 			},
 			output: getTasksExpectedOutput{
 				tasks: nil,
-				err: domain.ErrInternal,
+				err:   domain.ErrInternal,
 			},
 		},
 	}
