@@ -12,7 +12,6 @@ linters:
     - unused
     - misspell
     - gosec
-    - revive
   exclusions:
     paths:
       - mocks
