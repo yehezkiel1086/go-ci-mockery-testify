@@ -3,3 +3,10 @@
 
 # docker volumes
 postgres_data/
+
+# node / husky
+node_modules/
+
+# build & coverage
+bin/
+coverage*.out
