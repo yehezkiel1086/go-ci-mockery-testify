@@ -60,7 +60,7 @@ jobs:
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@v7
         with:
-          version: v2.1
+          version: latest
 
   # 2. Testing & Quality: Unit, Integration, E2E & Coverage Gate
   unit-tests:
