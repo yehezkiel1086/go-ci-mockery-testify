@@ -1,6 +1,8 @@
 package handler
 
 import (
+	"net/http"
+
 	"github.com/gin-gonic/gin"
 	"github.com/yehezkiel1086/go-rest-mockery-testify/internal/adapter/config"
 )
@@ -32,4 +34,9 @@ func (r *Router) Run(conf *config.HTTP) error {
 	uri := conf.Host + ":" + conf.Port
 
 	return r.r.Run(uri)
+}
+
+// ServeHTTP implements http.Handler so Router can be tested with httptest.
+func (r *Router) ServeHTTP(w http.ResponseWriter, req *http.Request) {
+	r.r.ServeHTTP(w, req)
 }
