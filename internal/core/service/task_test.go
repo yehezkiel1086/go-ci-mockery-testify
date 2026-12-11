@@ -242,10 +242,12 @@ func TestTaskService_UpdateTask(t *testing.T) {
 		Description: taskDescription,
 	}
 
-	existingTask := &domain.Task{
-		Name:        "Old Name",
-		Description: "Old Description",
-		Status:      domain.StatusNotCompleted,
+	newExistingTask := func() *domain.Task {
+		return &domain.Task{
+			Name:        "Old Name",
+			Description: "Old Description",
+			Status:      domain.StatusNotCompleted,
+		}
 	}
 
 	taskOutput := &domain.Task{
@@ -263,7 +265,7 @@ func TestTaskService_UpdateTask(t *testing.T) {
 		{
 			desc: "Success",
 			mocks: func(taskRepo *mocks.TaskRepository) {
-				taskRepo.On("GetTaskByID", ctx, id).Return(existingTask, nil)
+				taskRepo.On("GetTaskByID", ctx, id).Return(newExistingTask(), nil)
 				taskRepo.On("UpdateTask", ctx, id, taskInput).Return(taskOutput, nil)
 			},
 			input: updateTaskTestedInput{
@@ -292,7 +294,7 @@ func TestTaskService_UpdateTask(t *testing.T) {
 		{
 			desc: "Fail_UpdateTask_InternalError",
 			mocks: func(taskRepo *mocks.TaskRepository) {
-				taskRepo.On("GetTaskByID", ctx, id).Return(existingTask, nil)
+				taskRepo.On("GetTaskByID", ctx, id).Return(newExistingTask(), nil)
 				taskRepo.On("UpdateTask", ctx, id, taskInput).Return(nil, domain.ErrInternal)
 			},
 			input: updateTaskTestedInput{
